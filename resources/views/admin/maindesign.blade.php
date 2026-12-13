@@ -1,153 +1,241 @@
 <!DOCTYPE html>
-<html>
-  <head> 
+<html lang="en">
+<head>
     <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <title>Dark Bootstrap Admin </title>
-    <meta name="description" content="">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="all,follow">
-    {{-- CSS --}}
-    <link rel="stylesheet" href="{{asset('front-end/myAdminStyle/style.css')}}">
-    {{-- Animate.css CDN link --}}
-    <link rel="stylesheetx" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    <!-- Bootstrap CSS-->
-    <link rel="stylesheet" href="">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="{{asset('admin/vendor/bootstrap/css/bootstrap.min.css')}}">
-    <!-- Font Awesome CSS-->
-    <link rel="stylesheet" href="{{asset("admin/vendor/font-awesome/css/font-awesome.min.css")}}">
-    <!-- Custom Font Icons CSS-->
-    <link rel="stylesheet" href="{{asset("admin/css/font.css")}}">
-    {{-- link icon bootstrap --}}
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>HengHor Admin Dashboard</title>
+    
+    <!-- Bootstrap 5.3 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <!-- Google fonts - Muli-->
-    <link rel="stylesheet" href="{{asset("https://fonts.googleapis.com/css?family=Muli:300,400,700")}}">
-    <!-- theme stylesheet-->
-    <link rel="stylesheet" href="{{asset("admin/css/style.default.css")}}" id="theme-stylesheet">
-    <!-- Custom stylesheet - for your changes-->
-    <link rel="stylesheet" href="{{asset("admin/css/custom.css")}}">
-    <!-- Favicon-->
-    <link rel="shortcut icon" href="{{asset("admin/admin/img/favicon.ico")}}">
-    <!-- Tweaks for older IEs--><!--[if lt IE 9]>
-        <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
-        <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script><![endif]-->
-  </head>
-  <style>
-    #success-alert {
-        transition: opacity 3s ease;
-        opacity: 1;
-    }
-    #success-alert.hide {
-        opacity: 0;
-    }
-</style>
-  <body>
-    <header class="header">   
-      <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid d-flex align-items-center justify-content-between">
-          <div class="navbar-header">
-            <!-- Navbar Header--><a href="index.html" class="navbar-brand">
-              <div class="brand-text brand-big visible text-uppercase"><strong class="text-primary">HENGHOR</strong><strong>Admin</strong></div>
-              <div class="brand-text brand-sm"><strong class="text-primary">H</strong><strong>H</strong></div></a>
-            <!-- Sidebar Toggle Btn-->
-            <button class="sidebar-toggle"><i class="fa fa-long-arrow-left"></i></button>
-          </div>
-          <div class="right-menu list-inline no-margin-bottom">                      
-            <div class="list-inline-item logout">
-              <a href="{{route('index')}}">Shop</a>
-            </div>
-            <!-- Log out -->
-            <div class="list-inline-item logout">
-                 <form method="POST" action="{{ route('logout') }}">
-                    @csrf
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Existing CSS -->
+    <link rel="stylesheet" href="{{ asset('front-end/admin/main-design.css') }}">
 
-                    <x-dropdown-link :href="route('logout')"
-                            onclick="event.preventDefault();
-                                        this.closest('form').submit();">
-                        {{ __('Log Out') }}
-                    </x-dropdown-link>
-                </form>
-          </div>
+    @stack('styles')
+    
+</head>
+<body>
+
+    <!-- BACKDROP FOR MOBILE -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar d-flex flex-column p-3" id="adminSidebar">
+        <!-- Logo Area -->
+        <div class="d-flex align-items-center justify-content-between mb-4 px-2">
+            <span class="text-white fw-bold fs-5 brand-text">HENGHOR<span class="text-primary">.</span></span>
+            <button type="button" class="btn btn-sm text-white-50 d-lg-none p-0" id="closeSidebarBtn" aria-label="Close sidebar">
+                <i class="bi bi-x-lg fs-5"></i>
+            </button>
         </div>
-      </nav>
-    </header>
-    <div class="d-flex align-items-stretch">
-      <!-- Sidebar Navigation-->
-      <nav id="sidebar">
-        <!-- Sidebar Header-->
-        <div class="sidebar-header d-flex align-items-center">
-          <div class="avatar"><img src="" alt="..." class="img-fluid rounded-circle"></div>
-          <div class="title">
-            <h1 class="h5">Admin</h1>
-            <p>E-Commerce</p>
-          </div>
+
+        <!-- Workspace Box -->
+        <div class="p-2 mb-3 rounded-3 workspace-box">
+            <div class="text-white fw-semibold small">Henghor Store</div>
+            <small class="d-block" style="font-size: 0.7rem; color: #94a3b8;">Commerce workspace</small>
         </div>
-        <!-- Sidebar Navidation Menus--><span class="heading">Main</span>
-        <ul class="list-unstyled">
-        <li class="active"><a href=""> <i class="icon-home"></i>Home </a></li>
-         <li><a href="#exampledropdownDropdownCategory" aria-expanded="false" data-toggle="collapse"> <i class="icon-windows"></i>Category </a>
-            <ul id="exampledropdownDropdownCategory" class="collapse list-unstyled ">
-            <li><a href="{{route('admin.addcategory')}}">Add Category</a></li>
-            <li><a href="{{route('admin.viewcategory')}}">View Category</a></li>
+
+        <!-- Menu Links -->
+        <ul class="nav flex-column gap-1 mb-auto">
+            <!-- Overview -->
+            <li class="nav-item">
+                <a href="{{ route('dashboard') }}" class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }} d-flex align-items-center gap-2 py-2 px-3">
+                    <i class="bi bi-grid"></i> <span class="menu-text">Overview</span>
+                </a>
+            </li>
+
+            <!-- Orders -->
+            <li class="nav-item">
+                <a href="{{ route('admin.view_order') }}" class="nav-link {{ request()->routeIs('admin.view_order') ? 'active' : '' }} d-flex align-items-center gap-2 py-2 px-3">
+                    <i class="bi bi-receipt"></i> <span class="menu-text">Orders</span>
+                </a>
+            </li>
+
+            <!-- Products Dropdown -->
+            <li class="nav-item mt-1">
+                <a class="nav-link {{ request()->routeIs('admin.*product*') ? 'active' : '' }} d-flex justify-content-between align-items-center py-2 px-3" data-bs-toggle="collapse" href="#productDropdown" role="button" aria-expanded="{{ request()->routeIs('admin.*product*') ? 'true' : 'false' }}" aria-controls="productDropdown">
+                    <span class="d-flex align-items-center gap-2"><i class="bi bi-box-seam"></i> <span class="menu-text">Products</span></span>
+                    <i class="bi bi-chevron-down small"></i>
+                </a>
+                <div class="collapse {{ request()->routeIs('admin.*product*') ? 'show' : '' }}" id="productDropdown">
+                    <ul class="nav flex-column gap-1 pt-1">
+                        <li><a href="{{ route('admin.view_product') }}" class="nav-link {{ request()->routeIs('admin.view_product') ? 'active' : '' }}">All products</a></li>
+                        <li><a href="{{ route('admin.add_product') }}" class="nav-link {{ request()->routeIs('admin.add_product') ? 'active' : '' }}">Add product</a></li>
+                    </ul>
+                </div>
+            </li>
+
+            <!-- Categories Dropdown -->
+            <li class="nav-item mt-1">
+                <a class="nav-link {{ request()->routeIs('admin.*category*') ? 'active' : '' }} d-flex justify-content-between align-items-center py-2 px-3" data-bs-toggle="collapse" href="#categoryDropdown" role="button" aria-expanded="{{ request()->routeIs('admin.*category*') ? 'true' : 'false' }}" aria-controls="categoryDropdown">
+                    <span class="d-flex align-items-center gap-2"><i class="bi bi-folder"></i> <span class="menu-text">Categories</span></span>
+                    <i class="bi bi-chevron-down small"></i>
+                </a>
+                <div class="collapse {{ request()->routeIs('admin.*category*') ? 'show' : '' }}" id="categoryDropdown">
+                    <ul class="nav flex-column gap-1 pt-1">
+                        <li><a href="{{ route('admin.viewcategory') }}" class="nav-link {{ request()->routeIs('admin.viewcategory') ? 'active' : '' }}">View category</a></li>
+                        <li><a href="{{ route('admin.addcategory') }}" class="nav-link {{ request()->routeIs('admin.addcategory') ? 'active' : '' }}">Add category</a></li>
+                    </ul>
+                </div>
+            </li>
         </ul>
-        </li>
-        <li><a href="#exampledropdownDropdown" aria-expanded="false" data-toggle="collapse"> <i class="icon-windows"></i>Product </a>
-            <ul id="exampledropdownDropdown" class="collapse list-unstyled ">
-            <li><a href="{{route('admin.add_product')}}">Add Product</a></li>
-            <li><a href="{{route('admin.view_product')}}">View Product</a></li>
-            <li><a href="{{route('admin.view_order')}}">View Order</a></li>
-        </ul>
-        </li>
-      </nav>
-      <!-- Sidebar Navigation end-->
-      <div class="page-content">
-        <div class="page-header">
-          <div class="container-fluid">
-            <h2 class="h5 no-margin-bottom">Dashboard</h2>
-          </div>
+
+        <!-- Help & Support & Settings Dropdown at Bottom -->
+        <div class="pt-3 border-top border-secondary border-opacity-25">
+            <ul class="nav flex-column gap-1">
+                <!-- Settings Dropdown -->
+                <li class="nav-item">
+                    <a class="nav-link d-flex justify-content-between align-items-center py-2 px-3 {{ request()->routeIs('profile.*') ? 'active text-white' : '' }}" data-bs-toggle="collapse" href="#settingsDropdown" role="button" aria-expanded="{{ request()->routeIs('profile.*') ? 'true' : 'false' }}">
+                        <span class="d-flex align-items-center gap-2"><i class="bi bi-gear"></i> <span class="menu-text">Settings</span></span>
+                        <i class="bi bi-chevron-down small"></i>
+                    </a>
+                    <div class="collapse mt-1 {{ request()->routeIs('profile.*') ? 'show' : '' }}" id="settingsDropdown">
+                        <ul class="nav flex-column gap-1">
+                            <li>
+                                <a href="{{ route('profile.edit') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active text-white' : '' }} py-1 px-3" style="font-size: 0.85rem;">
+                                    <i class="bi bi-key me-1"></i> Change Password
+                                </a>
+                            </li>
+                            <li>
+                                <form method="POST" action="{{ route('logout') }}">
+                                    @csrf
+                                    <button type="submit" class="nav-link text-danger w-100 text-start border-0 bg-transparent py-1 px-3 d-flex align-items-center gap-1" style="font-size: 0.85rem;">
+                                        <i class="bi bi-box-arrow-right me-1"></i> Log Out
+                                    </button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            </ul>
         </div>
-        <section class="no-padding-top no-padding-bottom">
-         @yield('dashboard')
+    </nav>
 
-         @yield('add_category')
-
-         @yield('viewcategory')
-
-         @yield('editcategory')
-
-         @yield('addProduct')
-
-         @yield('viewproduct')
-
-        @yield('vieworder')
-
-        @yield('editproduct')
-        </section>
-        {{-- End of section --}}
-        <footer class="footer">
-          <div class="footer__block block no-margin-bottom">
-            <div class="container-fluid text-center">
-              <span>HENGHOR CAR ACCESSORIES</span>
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="main-wrapper">
+        <!-- TOP NAVBAR -->
+        <header class="top-navbar px-3 px-md-4 d-flex align-items-center justify-content-between sticky-top">
+            <div class="d-flex align-items-center gap-2">
+                <button type="button" class="btn btn-light border d-lg-none d-inline-flex align-items-center justify-content-center" id="openSidebarBtn" style="width: 36px; height: 36px;" aria-label="Open menu">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+                <a href="{{ url('/') }}" class="text-decoration-none d-flex align-items-center gap-2 transition-all">
+                    <div class="go-store-icon rounded-2 p-1.5 d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                        <i class="bi bi-house-door-fill" style="font-size: 16px;"></i>
+                    </div>
+                    <div>
+                        <span class="d-block text-dark fw-bold" style="font-size: 0.9rem; line-height: 1.2;">Go to Store</span>
+                        <span style="font-size: 0.7rem; color: #64748b;" class="d-none d-sm-inline">View Live Website</span>
+                    </div>
+                </a>
             </div>
-          </div>
-        </footer>
-      </div>
+            <div class="d-flex align-items-center gap-3">
+                <!-- Admin Profile Dropdown -->
+                <div class="dropdown">
+                    <button class="btn btn-light btn-sm dropdown-toggle text-dark border d-flex align-items-center gap-2 rounded-pill px-2 px-sm-3 py-1" type="button" data-bs-toggle="dropdown">
+                        <span class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 26px; height: 26px; font-size: 11px;">
+                            {{ strtoupper(substr(Auth::user()->name ?? 'Admin', 0, 2)) }}
+                        </span>
+                        <span class="small fw-semibold d-none d-sm-inline">{{ Auth::user()->name ?? 'Store Admin' }}</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border">
+                        <li><h6 class="dropdown-header text-muted">Store admin</h6></li>
+                        <li><a class="dropdown-item d-flex align-items-center gap-2" href="{{ route('profile.edit') }}"><i class="bi bi-key"></i> Change Password</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="dropdown-item text-danger d-flex align-items-center gap-2">
+                                    <i class="bi bi-box-arrow-right"></i> Log Out
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE BODY CONTENT -->
+        <main class="p-3 p-md-4 flex-grow-1">
+            {{-- Flash Success Message --}}
+            @if(session('success'))
+                <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm mb-4 text-white" style="background-color: #059669;" role="alert">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-check-circle-fill fs-5"></i>
+                        <div>
+                            <strong>Success!</strong> {{ session('success') }}
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+
+            {{-- Flash Error Message --}}
+            @if(session('error'))
+                <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm mb-4 text-white" style="background-color: #dc2626;" role="alert">
+                    <div class="d-flex align-items-center gap-2">
+                        <i class="bi bi-exclamation-triangle-fill fs-5"></i>
+                        <div>
+                            <strong>Error!</strong> {{ session('error') }}
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            @endif
+
+            @yield('dashboard')
+            @yield('add_category')
+            @yield('viewcategory')
+            @yield('editcategory')
+            @yield('addProduct')
+            @yield('viewproduct')
+            @yield('vieworder')
+            @yield('editproduct')
+        </main>
     </div>
-    <!-- JavaScript files-->
-    <script src="{{asset("admin/vendor/jquery/jquery.min.js")}}"></script>
-    <script src="{{asset("admin/vendor/popper.js/umd/popper.min.js")}}"> </script>
-    <script src="{{asset("admin/vendor/bootstrap/js/bootstrap.min.js")}}"></script>
-    <script src="{{asset("admin/vendor/jquery.cookie/jquery.cookie.js")}}"> </script>
-    <script src="{{asset("admin/vendor/chart.js/Chart.min.js")}}"></script>
-    <script src="{{asset("admin/vendor/jquery-validation/jquery.validate.min.js")}}"></script>
-    <script src="{{asset("admin/js/charts-home.js")}}"></script>
-    <script src="{{asset("admin/js/front.js")}}"></script>
-    <!-- SweetAlert2 -->
-    <script src="{{ asset('admin/vendor/Alert/alert.js') }}"></script>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    {{-- Auto-Dismiss Flash Alerts after 2 seconds with Smooth Opacity Transition --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const alerts = document.querySelectorAll('.alert-dismissible');
+            
+            alerts.forEach(function (alertElement) {
+                setTimeout(function () {
+                    const alert = new bootstrap.Alert(alertElement);
+                    alert.close();
+                }, 2000); // 2000ms = 2 seconds delay before fading out
+            });
+
+            // Mobile Sidebar Toggle
+            const sidebar = document.getElementById('adminSidebar');
+            const backdrop = document.getElementById('sidebarBackdrop');
+            const openBtn = document.getElementById('openSidebarBtn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+
+            function openSidebar() {
+                sidebar.classList.add('mobile-open');
+                backdrop.classList.add('show');
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('mobile-open');
+                backdrop.classList.remove('show');
+            }
+
+            if (openBtn) openBtn.addEventListener('click', openSidebar);
+            if (closeBtn) closeBtn.addEventListener('click', closeSidebar);
+            if (backdrop) backdrop.addEventListener('click', closeSidebar);
+        });
+    </script>
+
     @stack('scripts')
-    <!--custom JS -->
-    <script src="{{asset('')}}"></script>
-  </body>
+</body>
 </html>

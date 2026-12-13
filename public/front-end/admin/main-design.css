@@ -1,0 +1,107 @@
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f4f6f9;
+        color: #1e293b;
+        overflow-x: hidden;
+    }
+    .sidebar {
+        width: 260px;
+        background-color: #0f1c2e;
+        border-right: 1px solid #1e293b;
+        min-height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1040;
+        transition: transform 0.25s ease, width 0.25s ease;
+    }
+    .main-wrapper {
+        margin-left: 260px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: #f4f6f9;
+        transition: margin-left 0.25s ease;
+        min-width: 0;
+    }
+    .top-navbar {
+        height: 70px;
+        background-color: #ffffff;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    .custom-card {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .sidebar .nav-link {
+        color: #94a3b8;
+        border-radius: 8px;
+        transition: color 0.18s ease, background-color 0.18s ease;
+        white-space: nowrap;
+    }
+    .sidebar .nav-link:hover {
+        color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.06);
+    }
+    .sidebar .nav-link.active {
+        color: #ffffff;
+        background-color: #1d3557;
+    }
+    .sidebar .collapse {
+        transition: height 0.28s ease;
+    }
+    .sidebar .collapse .nav-link {
+        padding-left: 2.5rem;
+        padding-top: 0.45rem;
+        padding-bottom: 0.45rem;
+        font-size: 0.9rem;
+    }
+    .sidebar .collapse .nav-link.active {
+        color: #ffffff;
+        background-color: rgba(29, 53, 87, 0.65);
+        font-weight: 500;
+    }
+    .sidebar .nav-link .bi-chevron-down {
+        transition: transform 0.25s ease;
+    }
+    .sidebar .nav-link[aria-expanded="true"] .bi-chevron-down {
+        transform: rotate(180deg);
+    }
+    .workspace-box {
+        background-color: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .go-store-icon {
+        background-color: #f1f5f9;
+        border: 1px solid #cbd5e1;
+        color: #1d4ed8;
+    }
+    .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 23, 42, 0.5);
+        z-index: 1030;
+    }
+    .sidebar-backdrop.show {
+        display: block;
+    }
+    /* Smooth Fade Out Transition for Flash Alerts */
+    .alert {
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    @media (max-width: 991.98px) {
+        .sidebar {
+            transform: translateX(-100%);
+            width: 260px;
+        }
+        .sidebar.mobile-open {
+            transform: translateX(0);
+        }
+        .main-wrapper {
+            margin-left: 0;
+            width: 100%;
+        }
+    }

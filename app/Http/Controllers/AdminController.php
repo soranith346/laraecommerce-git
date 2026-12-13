@@ -232,23 +232,105 @@ class AdminController extends Controller
 
             return view('admin.viewcategory', compact('category'));
         }
+
+
+        // Admin View order 
     public function viewOrder() {
-    $orders = Order::with(['user', 'items.product'])->orderBy('created_at', 'desc')->get();
+    $orders = Order::with(['user', 'items.product'])
+                ->where('status', '!=', 'cancelled')
+                ->orderBy('created_at', 'desc')
+                ->get();
     
-    return view('admin.vieworder' , compact('orders'));
+    return view('admin.vieworder', compact('orders'));
 }
-    public function changeStatus(Request $request , $id){
-        $order = Order::find($id);
+    public function changeStatus(Request $request, $id)
+    {
+        $order = Order::with('items.product')->findOrFail($id);
+
+        $oldStatus = strtolower($order->status ?? 'pending');
+        $newStatus = strtolower($request->status);
+
+        if ($oldStatus !== 'paid' && $newStatus === 'paid') {
+            foreach ($order->items as $item) {
+                if ($item->product) {
+                    $item->product->quantity = max(0, $item->product->quantity - $item->quantity);
+                    $item->product->save();
+                }
+            }
+        }
+        elseif ($oldStatus === 'paid' && in_array($newStatus, ['pending', 'cancelled'])) {
+            foreach ($order->items as $item) {
+                if ($item->product) {
+                    $item->product->quantity = $item->product->quantity + $item->quantity;
+                    $item->product->save();
+                }
+            }
+        }
         $order->status = $request->status;
         $order->save();
-        return redirect()->back();
+
+        return redirect()->back()->with('success', 'Order status updated successfully!');
     }
 
     public function downloadPdf($id){
         $data = Order::with(['user', 'items.product'])->findOrFail($id);
         $pdf = Pdf::loadView('admin.invoice', compact('data'));
         return $pdf->download('invoice.pdf');
+    }
+    // Show the edit order page
+    public function editOrder($id)
+    {
+        $order = Order::with(['user', 'items.product'])->findOrFail($id);
+        return view('admin.edit_order', compact('order'));
+    }
 
+    // Delete the order from the database
+    public function deleteOrder($id)
+    {
+        $order = Order::findOrFail($id);
+        
+        // Delete related order items first (to prevent foreign key constraint issues)
+        if ($order->items) {
+            $order->items()->delete();
+        }
+        
+        // Delete the main order record
+        $order->delete();
+
+        return redirect()->back()->with('success', 'Order deleted successfully!');
     }
+    public function updateOrder(Request $request, $id)
+    {
+        $order = Order::with('items.product')->findOrFail($id);
+        $oldStatus = strtolower($order->status ?? 'pending');
+        $newStatus = strtolower($request->status);
+
+        // Deduct stock only once when status changes from non-paid to paid
+        if ($oldStatus !== 'paid' && $newStatus === 'paid') {
+            foreach ($order->items as $item) {
+                if ($item->product) {
+                    $item->product->quantity = max(0, $item->product->quantity - $item->quantity);
+                    $item->product->save();
+                }
+            }
+        }
+        // 2. Restore stock when status changes from paid to pending or cancelled
+        elseif ($oldStatus === 'paid' && in_array($newStatus, ['pending', 'cancelled'])) {
+            foreach ($order->items as $item) {
+                if ($item->product) {
+                    $item->product->quantity = $item->product->quantity + $item->quantity;
+                    $item->product->save();
+                }
+            }
+        }
+        $order->update([
+            'name'             => $request->name,
+            'receiver_phone'   => $request->receiver_phone,
+            'receiver_address' => $request->receiver_address,
+            'status'           => $request->status, 
+        ]);
+
+        return redirect()->route('admin.view_order')->with('success', 'Order updated successfully!');
     }
+}
     

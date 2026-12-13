@@ -2,7 +2,7 @@
 @section('content')
 <div class="container py-5">
     <div class="text-center mb-5" data-aos="fade-down">
-        <h2 class="font-weight-bold" style="letter-spacing: 2px;">OUR COLLECTIONS</h2>
+        <h2 id="collections" class="font-weight-bold" style="letter-spacing: 2px;">OUR COLLECTIONS</h2>
         <div class="mx-auto" style="width: 80px; height: 3px; background: #007bff;"></div>
     </div>
 

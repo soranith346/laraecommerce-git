@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\Product;
@@ -20,12 +21,16 @@ class UserController extends Controller
             }   
             else if(Auth::check() && Auth::user()->user_type == 'admin'){
                 $totalClients = User::where('user_type', 'user')->count();
-                $totalInvoices = Order::count();
-                $clientTarget = 500;
+                $totalInvoices = Order::where('status', '!=', 'cancelled')->count();
+                $totalProducts = Product::count();       // Count total products
+                $totalCategories = Category::count();
+                // Recently order 
+                $recentOrders = Order::with(['items.product'])->orderBy('created_at', 'desc')->take(5)->get();
+                $clientTarget = 500;        
                 $invoiceTarget = 1000;
                 $clientProgress = ($totalClients / $clientTarget) * 100;
                 $invoiceProgress = ($totalInvoices / $invoiceTarget) * 100;
-                return view('admin.dashboard', compact('totalClients', 'totalInvoices', 'clientProgress', 'invoiceProgress'));
+                return view('admin.dashboard', compact('totalClients', 'totalInvoices', 'clientProgress', 'invoiceProgress', 'recentOrders' , 'totalProducts' , 'totalCategories'));
                 
             }
     }

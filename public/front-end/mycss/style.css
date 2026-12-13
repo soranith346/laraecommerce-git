@@ -1,5 +1,4 @@
-
-                                                /* Product Detail */
+/* Product Detail */
 /* === GLOBAL FONT & COLORS === */
 body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f4f7fa; }
 
@@ -151,8 +150,7 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f4f7fa; }
 
     /* --- GLOBAL RESET --- */
     * {
-      box-shadow: none !important;
-      -webkit-box-shadow: none !important;
+      box-sizing: border-box;
     }
 
     body, html {
@@ -166,7 +164,7 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f4f7fa; }
     }
 
     body {
-      padding-top: 85px; 
+      padding-top: 76px;
     }
 
     /* --- NAVIGATION STYLE --- */
@@ -179,6 +177,7 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f4f7fa; }
       z-index: 100;
       border-bottom: 2px solid rgba(26, 75, 158, 0.1);
       padding: 10px 0;
+      margin: 0;
     }
 
     .navbar-brand span {
@@ -223,61 +222,73 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f4f7fa; }
       transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
     }
 
-    /* On Hover: Grow from the LEFT */
-    .nav-item .nav-link:hover::after {
-      transform: scaleX(1);
-      transform-origin: bottom left;
-    }
-
-    /* On Mouse Leave: Shrink toward the RIGHT */
-    .nav-item .nav-link:not(:hover)::after {
-      transform: scaleX(0);
-      transform-origin: bottom right;
-    }
-
-    .nav-item .nav-link:hover {
-      color: var(--primary) !important;
-    }
-
+    /* Navbar User Options */
     .user_option {
-      display: flex;
-      align-items: center;
-      gap: 15px;
+        display: flex;
+        align-items: center;
+        gap: 18px;
     }
 
-    .user_option a {
-      color: var(--dark);
-      font-size: 22px;
-      position: relative;
-      transition: var(--transition);
-      text-decoration: none;
+    .user_option a,
+    .user_option button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 0;
+        margin: 0;
+        border: none;
+        background: transparent;
+        color: var(--dark);
+        font-size: 22px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: var(--transition);
     }
 
-    .user_option a:hover {
-      color: var(--primary);
-      transform: scale(1.1);
+    .user_option a:hover,
+    .user_option button:hover {
+        color: var(--primary);
+        transform: translateY(-2px);
     }
 
-    .cart-badge {
-      position: absolute;
-      top: -5px;
-      right: -8px;
-      background: var(--primary);
-      color: white;
-      font-size: 10px;
-      font-weight: bold;
-      padding: 2px 6px;
-      border: 2px solid var(--light);
+    .user_option .logout-form {
+        display: inline-flex;
+        margin: 0;
+        padding: 0;
     }
 
+    .user_option .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -10px;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        background: var(--primary);
+        color: white;
+        font-size: 10px;
+        font-weight: bold;
+        line-height: 1;
+        border: 2px solid white;
+    }
     /* --- HERO SLIDER --- */
     .hero_area {
+      margin-top: 0;
+      padding-top: 0;
       background: linear-gradient(135deg, #0a1421 0%, #1a4b9e 100%);
     }
 
+    .slider_section,
     .mySwiper {
       width: 100%;
-      height: 85vh; 
+      height: 85vh;
+      margin-top: 0;
+      padding-top: 0;
     }
 
     .swiper-slide {
@@ -355,7 +366,6 @@ body { font-family: 'Plus Jakarta Sans', sans-serif; background: #f4f7fa; }
       background-color: #050c18;
       color: var(--light);
       padding: 80px 0;
-      border-top: 6px solid var(--primary);
     }
 
     .info_section h6 {

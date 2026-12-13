@@ -1,0 +1,119 @@
+body {
+    font-family: 'Helvetica', sans-serif;
+    color: #333;
+    font-size: 13px;
+}
+
+.header-table {
+    width: 100%;
+    border-bottom: 2px solid #444;
+    padding-bottom: 10px;
+}
+
+.header-title {
+    margin: 0;
+    color: #2d3748;
+}
+
+.order-id {
+    margin: 5px 0;
+}
+
+.status-cell {
+    text-align: right;
+    vertical-align: bottom;
+}
+
+.badge {
+    padding: 5px 10px;
+    background: #fff3cd;
+    color: #856404;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.info-table {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.info-label {
+    color: #718096;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.shipping-info {
+    text-align: right;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+}
+
+.items-table th {
+    background: #f2f2f2;
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.items-table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.product-image-cell {
+    text-align: center;
+    width: 70px;
+}
+
+.product-image {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+}
+
+.total-box {
+    float: right;
+    width: 30%;
+    margin-top: 20px;
+}
+
+.total-box table {
+    width: 100%;
+}
+
+.subtotal-label {
+    padding: 5px 0;
+}
+
+.grand-total {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2d3748;
+}
+
+.grand-total td {
+    padding: 10px 0;
+    border-top: 2px solid #eee;
+}
+
+.footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 10px;
+    color: #777;
+}

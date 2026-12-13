@@ -1,0 +1,111 @@
+    .add-product-wrapper .form-header-banner {
+        background-color: #ffffff;
+        color: #0f172a;
+        padding: 16px 20px;
+        border: 1px solid #e2e8f0;
+        border-bottom: 1px solid #f1f5f9;
+        border-radius: 12px 12px 0 0;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .add-product-wrapper .form-card-custom {
+        background-color: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+        padding: 20px;
+    }
+
+    .add-product-wrapper .btn-view-all {
+        border: 1px solid #cbd5e1;
+        background-color: #f8fafc;
+        color: #1e293b;
+        padding: 7px 14px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+    }
+
+    .add-product-wrapper .btn-view-all:hover {
+        background-color: #eff6ff;
+        border-color: #93c5fd;
+        color: #1d4ed8;
+    }
+
+    .add-product-wrapper .form-label {
+        font-weight: 600;
+        color: #1e293b;
+        font-size: 0.88rem;
+        margin-bottom: 7px;
+    }
+
+    .add-product-wrapper .form-control,
+    .add-product-wrapper .form-select {
+        background-color: #f8fafc;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-size: 0.92rem;
+        transition: all 0.2s ease;
+    }
+
+    .add-product-wrapper .form-control:hover,
+    .add-product-wrapper .form-select:hover {
+        background-color: #ffffff;
+    }
+
+    .add-product-wrapper .form-control:focus,
+    .add-product-wrapper .form-select:focus {
+        background-color: #ffffff;
+        border-color: #1d4ed8;
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    .add-product-wrapper .upload-drop-box {
+        background-color: #f8fafc;
+        border: 1.5px dashed #cbd5e1;
+        border-radius: 10px;
+        transition: all 0.2s ease;
+    }
+
+    .add-product-wrapper .upload-drop-box:hover {
+        background-color: #eff6ff;
+        border-color: #1d4ed8;
+    }
+
+    .add-product-wrapper .btn-save-custom {
+        background-color: #1d4ed8;
+        color: #ffffff;
+        padding: 10px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .add-product-wrapper .btn-save-custom:hover {
+        background-color: #1e40af;
+        color: #ffffff;
+    }
+
+    @media (min-width: 768px) {
+        .add-product-wrapper .form-header-banner {
+            padding: 18px 28px;
+        }
+        .add-product-wrapper .form-card-custom {
+            padding: 28px;
+        }
+    }

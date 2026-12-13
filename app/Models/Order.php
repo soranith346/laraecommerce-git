@@ -4,7 +4,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model {
-    protected $fillable = ['user_id', 'receiver_address', 'receiver_phone', 'total_amount', 'status'];
+    protected $fillable = ['user_id', 'receiver_address', 'receiver_phone', 'total_amount', 'status' , 'customer_name',];
 
     // ទំនាក់ទំនង: Order មួយ មាន Item ច្រើន
     public function items() {

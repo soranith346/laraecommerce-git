@@ -35,4 +35,19 @@ return [
         ],
     ],
 
+    'payway' => [
+    'base_url' => env(
+        'ABA_PAYWAY_BASE_URL',
+        'https://checkout-sandbox.payway.com.kh'
+    ),
+
+    'purchase_url' => env(
+        'ABA_PAYWAY_PURCHASE_URL',
+        'https://checkout-sandbox.payway.com.kh/api/payment-gateway/v1/payments/purchase'
+    ),
+
+    'merchant_id' => env('ABA_PAYWAY_MERCHANT_ID'),
+
+    'public_key' => env('ABA_PAYWAY_PUBLIC_KEY'),
+],
 ];

@@ -52,7 +52,7 @@
         </div>
 
         <div class="text-center mt-5" data-aos="fade-up">
-            <a href="{{ route('allProduct') }}" class="btn btn-dark rounded-pill px-5 py-2 fw-bold shadow">
+            <a href="{{ route('allProduct') }}#collections" class="btn btn-dark rounded-pill px-5 py-2 fw-bold shadow">
                 SEE ALL PRODUCTS <i class="bi bi-arrow-right ms-2"></i>
             </a>
         </div>

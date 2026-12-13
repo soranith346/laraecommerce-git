@@ -1,164 +1,117 @@
 @extends('admin.maindesign')
 @section('add_category')
+@push('styles')
+<link rel="stylesheet"
+    href="{{ asset('front-end/admin/add-category.css') }}">
+@endpush
+{{-- Success Alert --}}
+@if(session('success'))
+@push('scripts')
+<script>
+Swal.fire({
+    toast: true,
+    position: 'top-end',
+    icon: 'success',
+    title: 'Add To Category!',
+    text: "{{ session('success') }}",
+    showConfirmButton: false,
+    timer: 2000,
+    timerProgressBar: true,
+    width: '320px',
+    padding: '12px',
+});
+</script>
+@endpush
+@endif
 
-<form action="{{ route('admin.storeCategory') }}" method="POST" class="container mt-4" enctype="multipart/form-data">
-    @csrf
-    @if(session('success'))
-    @push('scripts')
-    <script>
-    Swal.fire({
-        toast: true,
-        position: 'top-end',
-        icon: 'success',
-        title: 'Add To Category !',
-        text: "Category created successfully",
-        showConfirmButton: false,
-        timer: 2000,
-        timerProgressBar: true,
+<div class="container-fluid py-2 py-md-4 px-1 px-sm-2 px-md-3 add-category-wrapper">
+    <div class="row justify-content-center">
+        <div class="col-12 col-xl-11">
 
-        width: '320px',
-        padding: '12px',
+            {{-- Header Banner --}}
+            <div class="form-header-banner">
+                <h5 class="mb-0 fw-bold text-dark">
+                    <i class="bi bi-plus-circle me-2 text-primary"></i>
+                    Add New Category
+                </h5>
 
-        showClass: {
-            popup: 'animate__animated animate__fadeInDown'
-        },
-    });
-    </script>
-    @endpush
-    @endif
-
-    <style>
-        /* Container and Card Style */
-        .card.form-card {
-            border-radius: 15px;
-            border: none;
-            overflow: hidden;
-            background-color: #ffffff !important; /* Force Pure White Background */
-        }
-
-        /* Header Style matching View List */
-        .card-header-custom {
-            background-color: #102A53;
-            color: white;
-            padding: 20px;
-            border: none;
-        }
-
-        /* Form Labels - Sharp Black */
-        .form-label {
-            font-weight: 700;
-            color: #000000 !important; 
-            margin-bottom: 8px;
-        }
-
-        /* Input Controls - White Background & Black Text */
-        .form-control, .form-select {
-            background-color: #ffffff !important;
-            color: #000000 !important; /* User typed text is black */
-            border-radius: 8px;
-            border: 1px solid #ced4da;
-            padding: 10px 15px;
-            transition: all 0.3s;
-        }
-
-        /* Input Placeholder color */
-        .form-control::placeholder {
-            color: #6c757d !important;
-        }
-
-        .form-control:focus {
-            border-color: #102A53;
-            box-shadow: 0 0 0 0.2rem rgba(16, 42, 83, 0.1);
-            color: #000000 !important;
-        }
-
-        /* Button Styles */
-        .btn-save {
-            background-color: #102A53;
-            border: none;
-            padding: 12px;
-            font-weight: bold;
-            border-radius: 8px;
-            transition: 0.3s;
-            color: white !important;
-        }
-
-        .btn-save:hover {
-            background-color: #1a4b9e;
-            transform: translateY(-2px);
-        }
-
-        .btn-view-list {
-            background-color: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: 1px solid white;
-            padding: 8px 15px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-size: 0.85rem;
-            transition: 0.3s;
-        }
-
-        .btn-view-list:hover {
-            background-color: white;
-            color: #102A53;
-        }
-
-        /* Input Icons */
-        .input-group-text {
-            background-color: #f8f9fa !important;
-            color: #000000 !important;
-            border: 1px solid #ced4da;
-        }
-    </style>
-
-    <div class="card form-card shadow-lg">
-        <div class="card-header-custom d-flex justify-content-between align-items-center">
-            <h4 class="mb-0"><i class="bi bi-plus-circle-dotted me-2"></i>Add New Category</h4>
-            <a href="{{ route('admin.viewcategory') }}" class="btn-view-list">
-                <i class="bi bi-list-task me-1"></i> View All Categories
-            </a>
-        </div>
-
-        <div class="card-body p-4">
-            <div class="row">
-                <div class="col-md-6 mb-4">
-                    <label class="form-label">Category Name</label>
-                    <input type="text" name="category_name" 
-                           class="form-control" 
-                           placeholder="Enter category name" required>
-                </div>
-
-                <div class="col-md-6 mb-4">
-                    <label class="form-label">Display Status</label>
-                    <select name="status" class="form-select">
-                        <option value="1">Show</option>
-                        <option value="0">Hide</option>
-                    </select>
-                </div>
-
-                <div class="col-12 mb-4">
-                    <label class="form-label">Description</label>
-                    <textarea name="description" class="form-control" rows="4" placeholder="Enter description..."></textarea>
-                </div>
-
-                <div class="col-12 mb-4">
-                    <label class="form-label">Category Image</label>
-                    <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-image"></i></span>
-                        <input type="file" name="image" class="form-control">
-                    </div>
-                </div>
-
-                <div class="col-12 text-end mt-2">
-                    <hr class="text-muted opacity-25 mb-4">
-                    <button type="submit" class="btn btn-primary btn-save px-5">
-                        <i class="bi bi-check-circle me-1"></i> Save Category
-                    </button>
-                </div>
+                <a href="{{ route('admin.viewcategory') }}" class="btn-view-all">
+                    <i class="bi bi-list-task me-1"></i>
+                    View All Categories
+                </a>
             </div>
+
+            {{-- Main Form Card --}}
+            <div class="form-card-custom">
+                <form action="{{ route('admin.storeCategory') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+
+                    <div class="row g-3 g-md-4">
+
+                        <div class="col-12 col-lg-8">
+                            <div class="row g-3 mb-1 mb-md-2">
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">Category Name</label>
+                                    <input type="text"
+                                           name="category_name"
+                                           class="form-control"
+                                           placeholder="Enter category name"
+                                           required>
+                                </div>
+
+                                <div class="col-12 col-md-6">
+                                    <label class="form-label">Display Status</label>
+                                    <select name="status" class="form-select">
+                                        <option value="1">Show</option>
+                                        <option value="0">Hide</option>
+                                    </select>
+                                </div>
+
+                            </div>
+
+                            <div class="mb-3 mb-md-4">
+                                <label class="form-label">Description</label>
+                                <textarea name="description"
+                                          class="form-control"
+                                          rows="5"
+                                          placeholder="Enter description..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-lg-4 ps-lg-3">
+                            <div class="mb-2">
+                                <label class="form-label">Category Image</label>
+
+                                <div class="upload-drop-box p-3 p-md-4 text-center">
+                                    <i class="bi bi-cloud-arrow-up fs-1 text-primary opacity-75"></i>
+
+                                    <input type="file"
+                                           name="image"
+                                           class="form-control mt-3">
+
+                                    <p class="small text-muted mt-2 mb-0">
+                                        Select category image
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {{-- Submit Button --}}
+                    <div class="d-flex justify-content-stretch justify-content-sm-end mt-4 pt-3 border-top">
+                        <button type="submit" class="btn-save-custom shadow-sm w-100 w-sm-auto">
+                            <i class="bi bi-check-circle-fill"></i>
+                            Save Category
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+
         </div>
     </div>
-</form>
+</div>
 
 @endsection

@@ -1,4 +1,4 @@
-@extends('app')
+@extends('maindesign')
 @section('content')
 <style>
     body {
@@ -57,6 +57,7 @@
 
 <div class="container">
     <div class="row product-container">
+        <!-- ផ្នែកខាងឆ្វេង៖ រូបភាពផលិតផល -->
         <div class="col-md-6 product-image-section">
             @if ($product->image)
                 <img src="{{ asset('uploads/' . $product->image) }}" width="350px" height="350px" alt="{{ $product->name }}">
@@ -65,6 +66,7 @@
             @endif
         </div>
 
+        <!-- ផ្នែកខាងស្តាំ៖ ព័ត៌មាន និង Form សម្រាប់បំពេញព័ត៌មានអ្នកទទួល -->
         <div class="col-md-6 product-info-section">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
@@ -74,7 +76,7 @@
             </nav>
             
             <h1 class="display-5 fw-bold mb-3" style="color: #333;">{{ $product->name }}</h1>
-            <p class="text-muted mb-4" style="line-height: 1.8; font-size: 1.1rem;">
+            <p class="text-muted mb-3" style="line-height: 1.8; font-size: 1.1rem;">
                 {{ $product->description }}
             </p>
 
@@ -82,11 +84,41 @@
                 {{ number_format($product->price, 0) }} ៛
             </div>
 
-            <hr class="my-4">
+            <hr class="my-3">
 
+            <!-- Form បញ្ចូលទិន្នន័យអតិថិជន និងចំនួន (តភ្ជាប់ជាមួយ PaymentController@checkout) -->
             <form action="{{ route('checkout', $product->id) }}" method="POST">
                 @csrf
-                <button class="btn btn-generate shadow-sm">
+
+                <!-- 1. ឈ្មោះអ្នកទទួល (Customer Name) -->
+                <div class="mb-3 text-start">
+                    <label for="customer_name" class="form-label fw-bold small text-secondary">Full Name (ឈ្មោះអ្នកទទួល)</label>
+                    <input type="text" class="form-control" id="customer_name" name="customer_name" 
+                           placeholder="Enter customer or receiver name..." required>
+                </div>
+
+                <!-- 2. លេខទូរស័ព្ទ (Phone Number) -->
+                <div class="mb-3 text-start">
+                    <label for="phone" class="form-label fw-bold small text-secondary">Phone Number (លេខទូរស័ព្ទ)</label>
+                    <input type="tel" class="form-control" id="phone" name="phone" 
+                           placeholder="e.g. 012 345 678" required>
+                </div>
+
+                <!-- 3. ទីតាំងដឹកជញ្ជូន (Delivery Location) -->
+                <div class="mb-3 text-start">
+                    <label for="address" class="form-label fw-bold small text-secondary">Delivery Location (ទីតាំងដឹកជញ្ជូន)</label>
+                    <textarea class="form-control" id="address" name="address" rows="2" 
+                              placeholder="House number, Street, Khan, City..." required></textarea>
+                </div>
+
+                <!-- 4. ចំនួនទំនិញ (Quantity) -->
+                <div class="mb-3 text-start">
+                    <label for="quantity" class="form-label fw-bold small text-secondary">Quantity (ចំនួន)</label>
+                    <input type="number" class="form-control" id="quantity" name="quantity" value="1" min="1" required>
+                </div>
+
+                <!-- ប៊ូតុង Submit ទៅកាន់ Generate KHQR -->
+                <button type="submit" class="btn btn-generate shadow-sm mt-2">
                     <i class="bi bi-qr-code-scan me-2"></i> Generate KHQR to Pay
                 </button>
             </form>

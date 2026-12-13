@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     {{-- CSRF Token --}}
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -30,11 +29,48 @@
 
     {{-- Favicon --}}
     <link rel="shortcut icon" href="{{ asset('front-end/images/favicon.png') }}" type="image/x-icon">
+
+    {{-- Smooth Fade Out Transition for Flash Alerts --}}
+    <style>
+    .alert {
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+        html {
+        scroll-behavior: smooth;
+    }
+    .alert {
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .navbar-nav .nav-link {
+        position: relative;
+        padding-bottom: 6px;
+        border-bottom: 2.5px solid transparent;
+        transition: color 0.25s ease, border-color 0.25s ease;
+    }
+    .navbar-nav .nav-link.active {
+        color: #0f52b6 !important;
+        border-bottom-color: #0f52b6;
+    }
+    </style>
 </head>
 
 <body>
+    {{-- Global Flash Message Alerts (Displays automatically on any page using this layout) --}}
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show shadow-sm rounded-3 mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
 
-    {{-- Header --}}
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm rounded-3 mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i> {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+    {{-- Header Section --}}
     <header class="header_section">
         <div class="container"> 
             <nav class="navbar navbar-expand-lg">
@@ -46,87 +82,109 @@
                 </button>
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav mx-auto">
-                        <li class="nav-item active"><a class="nav-link" href="{{ route('index') }}">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{{ route('allProduct') }}">Shop</a></li>
+                    <ul class="navbar-nav mx-auto gap-lg-3">
+                        <li class="nav-item">
+                            <a class="nav-link {{ Route::is('index') ? 'active' : '' }}" href="{{ route('index') }}">
+                                Home
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ Route::is('allProduct') ? 'active' : '' }}" href="{{ route('allProduct') }}#collections">
+                                Shop
+                            </a>
+                        </li>
                     </ul>
 
                     <div class="user_option">
                         @if (Auth::check())
-                            <a href="{{ route('dashboard') }}"><i class="bi bi-person-fill"></i></a>
+                            @if (Auth::user()->role === 'admin')
+                                <a href="{{ route('admin.dashboard') }}" title="Admin Dashboard">
+                                    <i class="bi bi-person-fill"></i>
+                                </a>
+                            @else
+                                <a href="{{ route('dashboard') }}" title="Customer Dashboard">
+                                    <i class="bi bi-person-fill"></i>
+                                </a>
+                            @endif
                         @else
-                            <a href="{{ route('login') }}"><i class="bi bi-person"></i></a>
+                            <a href="{{ route('login') }}" title="Login">
+                                <i class="bi bi-person"></i>
+                            </a>
                         @endif
 
-                        <a href="{{ route('cartProduct') }}">
+                        {{-- Cart Icon & Badge --}}
+                        <a href="{{ route('cartProduct') }}" title="Cart">
                             <i class="bi bi-bag-check-fill"></i>
-                            <span class="cart-badge">{{ $count }}</span>
+                            <span class="cart-badge">{{ $count ?? 0 }}</span>
                         </a>
+
+                        {{-- Logout Form --}}
+                        @if (Auth::check())
+                            <form action="{{ route('logout') }}" method="POST" class="logout-form">
+                                @csrf
+                                <button type="submit" title="Logout">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                </button>
+                            </form>
+                        @endif
                     </div>
                 </div>
             </nav>
         </div>
     </header>
-
-    {{-- Hero Slider --}}
-    <div class="hero_area">
-        <section class="slider_section">
-            <div class="swiper mySwiper">
-                <div class="swiper-wrapper">
-
-                    <div class="swiper-slide">
-                        <div class="container">
-                            <div class="row align-items-center">
-                                <div class="col-md-6">
-                                    <div class="detail-box" data-aos="fade-right">
-                                        <h1>Premium <br> Accessories</h1>
-                                        <p>Experience the next level of automotive excellence with our curated hardware.</p>
-                                        <a href="contact.html" class="btn-main">Explore Now</a>
+    
+    {{-- Hero Slider Section (Rendered only on Index and Shop pages) --}}
+    @if (Route::is('index') || Route::is('allProduct'))
+        <div class="hero_area">
+            <section class="slider_section">
+                <div class="swiper mySwiper">
+                    <div class="swiper-wrapper">
+                        {{-- Slide 1 --}}
+                        <div class="swiper-slide">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-md-6">
+                                        <div class="detail-box" data-aos="fade-right">
+                                            <h1>Premium <br> Accessories</h1>
+                                            <p>Experience the next level of automotive excellence with our curated hardware.</p>
+                                            <a href="{{ route('allProduct') }}" class="btn-main">Explore Now</a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-md-6">
-                                    <div class="slider_img-box" data-aos="zoom-in">
-                                        <img src="{{ asset('front-end/images/image3.jpeg') }}" alt="Car Accessory">
+                            </div>
+                        </div>
+                        {{-- Slide 2 --}}
+                        <div class="swiper-slide">
+                            <div class="container">
+                                <div class="row align-items-center">
+                                    <div class="col-md-6">
+                                        <div class="detail-box">
+                                            <h1>Luxury <br> Interiors</h1>
+                                            <p>Crafted for comfort, designed for the bold. Elevate your cockpit today.</p>
+                                            <a href="{{ route('allProduct') }}" class="btn-main">Shop Collection</a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <div class="swiper-slide">
-                        <div class="container">
-                            <div class="row align-items-center">
-                                <div class="col-md-6">
-                                    <div class="detail-box">
-                                        <h1>Luxury <br> Interiors</h1>
-                                        <p>Crafted for comfort, designed for the bold. Elevate your cockpit today.</p>
-                                        <a href="shop.html" class="btn-main">Shop Collection</a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="slider_img-box">
-                                        <img src="{{ asset('front-end/images/image3.jpeg') }}" alt="Car Accessory">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
+                    {{-- Slider Navigation & Pagination --}}
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-pagination"></div>
                 </div>
+            </section>
+        </div>
+    @endif
 
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
-                <div class="swiper-pagination"></div>
-            </div>
-        </section>
-    </div>
-
-    {{-- Main Content Section --}}
-    <section class="shop_section">
-        @yield('index')
-        @yield('product_detail')
-        @yield('content')
-        @yield('viewcart_product')
+    {{-- Main Content Section (Consolidated View Yields) --}}
+    <section class="shop_section my-4">
+        <div class="container">
+            @yield('index')
+            @yield('product_detail')
+            @yield('content')
+            @yield('viewcart_product')
+        </div>
     </section>
 
     {{-- Info Section --}}
@@ -153,7 +211,7 @@
         </div>
     </section>
 
-    {{-- Footer --}}
+    {{-- Footer Section --}}
     <footer class="footer_section">
         <div class="container">
             <p>© HengHor Car Accessories</p>
@@ -167,14 +225,14 @@
     <script src="{{ asset('front-end/js/jquery-3.4.1.min.js') }}"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-    {{-- CSRF setup --}}
+    {{-- Global AJAX CSRF Setup --}}
     <script>
         $.ajaxSetup({
             headers: { 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') }
         });
     </script>
 
-    {{-- Swiper & AOS Init --}}
+    {{-- Swiper & AOS Initialization --}}
     <script>
         AOS.init({ duration: 1000, once: true });
 
@@ -186,6 +244,20 @@
             autoplay: { delay: 5000, disableOnInteraction: false },
             pagination: { el: ".swiper-pagination", clickable: true },
             navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+        });
+    </script>
+
+    {{-- Auto-Dismiss Flash Alerts after 3 seconds with Smooth Opacity Transition --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const alerts = document.querySelectorAll('.alert-dismissible');
+            
+            alerts.forEach(function (alertElement) {
+                setTimeout(function () {
+                    const alert = new bootstrap.Alert(alertElement);
+                    alert.close();
+                }, 2000); // 3000ms = 3 seconds delay before fading out
+            });
         });
     </script>
 

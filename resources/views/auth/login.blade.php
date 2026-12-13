@@ -1,54 +1,113 @@
-<x-guest-layout>
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
 
-    <form method="POST" action="{{ route('login') }}">
-        @csrf
+<!DOCTYPE html>
+<html lang="en">
 
-        <!-- Email Address -->
-        <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | HENGHOR CAR ACCESSORIES</title>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="current-password" />
+<body class="login-page">
 
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
+    <main class="login-card">
 
-        <!-- Remember Me -->
-       <div class="block mt-4">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded dark:bg-gray-900 border-gray-300 dark:border-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500 dark:focus:ring-indigo-600 dark:focus:ring-offset-gray-800" name="remember">
-                <span class="ms-2 text-sm text-gray-600 dark:text-gray-400">{{ __('Remember me') }}</span>
+        <h2>
+            Login <span>Account</span>
+        </h2>
+
+        <p class="login-subtitle">
+            Enter your email and password to login
+        </p>
+
+        <!-- Session Status -->
+        @if (session('status'))
+            <div class="session-message">
+                {{ session('status') }}
+            </div>
+        @endif
+
+        <!-- Login Form -->
+        <form method="POST" action="{{ route('login') }}">
+            @csrf
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address</label>
+
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    class="form-control @error('email') is-invalid @enderror"
+                    placeholder="Enter your email address"
+                    required
+                    autofocus
+                    autocomplete="username"
+                >
+
+                @error('email')
+                    <span class="error-message">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    class="form-control @error('password') is-invalid @enderror"
+                    placeholder="Enter your password"
+                    required
+                    autocomplete="current-password"
+                >
+
+                @error('password')
+                    <span class="error-message">{{ $message }}</span>
+                @enderror
+            </div>
+
+            <!-- Remember Me -->
+            <label class="remember-option">
+                <input
+                    type="checkbox"
+                    name="remember"
+                    id="remember_me"
+                >
+                Remember me
             </label>
-        </div>
 
-        <div class="flex justify-end">
-            <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('register') }}">
-                {{ __('registered') }}
+            <!-- Login Button -->
+            <button type="submit" class="login-button">
+                Login to Account
+            </button>
+
+            <div class="divider">or</div>
+
+            <!-- Back to Home -->
+            <a href="{{ route('index') }}" class="home-button">
+                ← Back to Home
             </a>
-        </div>
-        
 
-        <div class="flex items-center justify-end mt-4">
-            @if (Route::has('password.request'))
-                <a class="underline text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 dark:focus:ring-offset-gray-800" href="{{ route('password.request') }}">
-                    {{ __('Forgot your password?') }}
-                </a>
+            <!-- Register -->
+            @if (Route::has('register'))
+                <p class="register-text">
+                    Don't have an account?
+                    <a href="{{ route('register') }}">
+                        Register here
+                    </a>
+                </p>
             @endif
 
-            <x-primary-button class="ms-3">
-                {{ __('Log in') }}
-            </x-primary-button>
-        </div>
-    </form>
-</x-guest-layout>
+        </form>
+
+    </main>
+
+</body>
+</html>
